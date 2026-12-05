@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dylan Spears · Linux setup, home servers and apps</title>
+<meta name="description" content="Dylan Spears sets up Linux computers, home media servers and home networks, and builds open-source Linux apps. Based in Locust Grove, Virginia. Available for freelance work.">
+<meta property="og:title" content="Dylan Spears: Linux setup, home servers and apps">
+<meta property="og:description" content="I set up Linux computers and home servers, and build apps that run on them. Available for freelance work.">
+<meta property="og:image" content="https://mechplaysgames.github.io/img/storytime.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --mist:#E6EBEF;      /* page */
+    --paper:#F7F9FA;     /* raised surfaces */
+    --ridge:#2E4057;     /* far mountains, headings */
+    --pine:#33574A;      /* near mountains, links */
+    --sunrise:#E3A13B;   /* the one warm accent */
+    --ink:#1D2733;       /* body text */
+    --muted:#55606C;
+    --display:"Bricolage Grotesque", system-ui, sans-serif;
+    --body:"Atkinson Hyperlegible", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--mist);color:var(--ink);font:1.0625rem/1.6 var(--body)}
+  a{color:var(--pine);text-underline-offset:.18em}
+  a:hover{color:var(--ridge)}
+  :focus-visible{outline:3px solid var(--sunrise);outline-offset:3px;border-radius:2px}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
+
+  /* ---------- hero: the Blue Ridge at sunrise ---------- */
+  .hero{position:relative;background:linear-gradient(#F3D9A6 0%, #F6E7C9 38%, var(--mist) 72%);overflow:hidden}
+  .hero nav{display:flex;justify-content:space-between;align-items:baseline;padding:1.25rem 0;font-weight:700}
+  .hero nav a{color:var(--ridge);text-decoration:none;margin-left:1.25rem}
+  .hero nav a:hover{text-decoration:underline}
+  .name{font-family:var(--display);font-weight:800;font-size:1.15rem;margin:0;color:var(--ridge)}
+  .hero-text{position:relative;z-index:2;padding:4.5rem 0 15rem;max-width:44rem}
+  .hero h1{font-family:var(--display);font-weight:800;color:var(--ridge);font-size:clamp(2.3rem,5.4vw,4.1rem);line-height:1.04;letter-spacing:-.02em;margin:0 0 1.25rem}
+  .hero p{font-size:1.2rem;max-width:36rem;margin:0 0 2rem;color:#2A3644}
+  .btn{display:inline-block;background:var(--ridge);color:#fff;text-decoration:none;font-weight:700;padding:.8rem 1.4rem;border-radius:6px}
+  .btn:hover{background:var(--pine);color:#fff}
+  .btn.quiet{background:transparent;color:var(--ridge);box-shadow:inset 0 0 0 2px var(--ridge);margin-left:.5rem}
+  .btn.quiet:hover{background:var(--ridge);color:#fff}
+  .ridges{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(180px,26vw,320px);z-index:1}
+  .sun{position:absolute;right:12%;bottom:clamp(120px,18vw,230px);width:clamp(70px,9vw,120px);aspect-ratio:1;border-radius:50%;background:var(--sunrise);z-index:0;opacity:.9}
+  @media (prefers-reduced-motion:no-preference){
+    .sun{animation:rise 2.4s cubic-bezier(.2,.7,.2,1) both}
+    @keyframes rise{from{transform:translateY(90px);opacity:0}to{transform:none;opacity:.9}}
+  }
+  .place{position:absolute;z-index:2;left:1.5rem;bottom:.6rem;color:#D5DEE6;font-size:.9rem;margin:0}
+
+  /* ---------- sections ---------- */
+  section{padding:4.5rem 0}
+  h2{font-family:var(--display);font-weight:800;color:var(--ridge);font-size:clamp(1.8rem,3.4vw,2.5rem);letter-spacing:-.015em;line-height:1.1;margin:0 0 .6rem}
+  .lede{color:var(--muted);max-width:40rem;margin:0 0 2.5rem}
+
+  /* services: a plain list with prices, not cards */
+  .services{list-style:none;padding:0;margin:0;border-top:2px solid var(--ridge)}
+  .services li{display:grid;grid-template-columns:1fr auto;gap:.25rem 2rem;padding:1.4rem 0;border-bottom:1px solid #C5CED6}
+  .services h3{font-family:var(--display);font-weight:800;font-size:1.3rem;margin:0;color:var(--ridge)}
+  .services p{grid-column:1;margin:0;max-width:40rem}
+  .price{grid-row:1;grid-column:2;font-weight:700;color:var(--pine);white-space:nowrap}
+  .services .more{grid-column:1/-1;font-weight:700}
+
+  /* projects: alternating rows */
+  .projects{background:var(--paper)}
+  .project{display:grid;grid-template-columns:1.25fr 1fr;gap:2.5rem;align-items:center;margin-bottom:4.5rem}
+  .project:last-child{margin-bottom:0}
+  .project:nth-child(even) .shot{order:2}
+  .shot{border-radius:8px;overflow:hidden;box-shadow:0 1px 0 #fff inset,0 18px 40px -18px rgba(46,64,87,.45);background:var(--ridge)}
+  .project h3{font-family:var(--display);font-weight:800;font-size:1.65rem;color:var(--ridge);margin:0 0 .5rem}
+  .project p{margin:0 0 1rem}
+  .tech{color:var(--muted);font-size:.95rem}
+  .links a{font-weight:700;margin-right:1.25rem}
+
+  /* about + contact */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+  .about p{margin:0 0 1rem}
+  .contact{background:var(--ridge);color:#E9EEF2}
+  .contact h2{color:#fff}
+  .contact p{max-width:38rem}
+  .contact a{color:#F6D28F}
+  .contact a:hover{color:#fff}
+  .contact .btn{background:var(--sunrise);color:var(--ink)}
+  .contact .btn:hover{background:#fff;color:var(--ink)}
+  .elsewhere{list-style:none;padding:0;margin:2rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem 2rem;font-weight:700}
+  footer{background:var(--ridge);color:#9FB0BF;font-size:.9rem;padding:0 0 2rem}
+
+  @media (max-width:760px){
+    .hero nav a.hide-sm{display:none}
+    .place{display:none}
+    .hero-text{padding:3rem 0 12rem}
+    .btn.quiet{margin:.75rem 0 0}
+    .project,.about{grid-template-columns:1fr;gap:1.25rem}
+    .project:nth-child(even) .shot{order:0}
+    .services li{grid-template-columns:1fr}
+    .price{grid-row:auto;grid-column:1}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <p class="name">Dylan Spears</p>
+      <div><a class="hide-sm" href="#services">Services</a><a class="hide-sm" href="#work">Work</a><a href="#contact">Contact</a></div>
+    </nav>
+    <div class="hero-text">
+      <h1>I set up Linux computers and home servers, and build the apps that run on them.</h1>
+      <p>Freelance help for people and small businesses who want their own media server, a working home network, or a Linux PC that just works.</p>
+      <a class="btn" href="#contact">Get in touch</a><a class="btn quiet" href="#work">See my work</a>
+    </div>
+  </div>
+  <div class="sun" aria-hidden="true"></div>
+  <svg class="ridges" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#9DB0C4" d="M0 150 C120 110 200 90 310 120 S500 70 620 95 S820 40 950 85 S1180 60 1290 100 S1400 90 1440 95 V320 H0Z"/>
+    <path fill="#5E7894" d="M0 200 C90 170 180 150 290 180 S470 130 600 165 S790 120 900 160 S1110 140 1230 175 S1390 150 1440 160 V320 H0Z"/>
+    <path fill="#2E4057" d="M0 235 C130 205 240 200 360 225 S560 180 700 215 S920 190 1050 220 S1290 200 1440 213 V320 H0Z"/>
+  </svg>
+  <p class="place">Locust Grove, Virginia · working remotely</p>
+</header>
+
+<main>
+  <section id="services">
+    <div class="wrap">
+      <h2>What I can do for you</h2>
+      <p class="lede">I've run Linux at home for about four years. Everything below is something I run or have built myself. I work by message and email, so you get clear written steps you can keep.</p>
+      <ul class="services">
+        <li>
+          <h3>Jellyfin home media server</h3>
+          <span class="price">from $50</span>
+          <p>Your own private streaming server for the videos, photos and music you already own, on a Linux PC with Docker. Includes user accounts, apps for your TV and phone, and safe access from outside your home.</p>
+          <a class="more" href="https://www.upwork.com/services/product/development-it-a-jellyfin-media-server-on-linux-with-docker-and-secure-remote-access-2129086480579021664">Book it on Upwork</a>
+        </li>
+        <li>
+          <h3>Linux setup and troubleshooting</h3>
+          <span class="price">message for a quote</span>
+          <p>Installing and setting up Linux, including gaming systems like Bazzite and SteamOS. Fixing drivers, updates, games that won't launch and apps that won't install.</p>
+        </li>
+        <li>
+          <h3>Home networks and self-hosted apps</h3>
+          <span class="price">message for a quote</span>
+          <p>Getting devices talking to each other, dynamic DNS so you can reach home from anywhere, and self-hosted apps running in Docker.</p>
+        </li>
+        <li>
+          <h3>Small apps and databases</h3>
+          <span class="price">message for a quote</span>
+          <p>Desktop and web apps for Linux, and databases for keeping track of collections, from books and games to museum pieces.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="work" class="projects">
+    <div class="wrap">
+      <h2>Things I've built</h2>
+      <p class="lede">All open source and free on GitHub.</p>
+
+      <article class="project">
+        <a class="shot" href="https://github.com/mechplaysgames/Storytime"><img src="img/storytime.jpg" width="1200" height="750" loading="lazy" alt="Storytime's library: a grid of book covers with reading stats and filters"></a>
+        <div>
+          <h3>Storytime</h3>
+          <p>A home library app. Catalog your books by scanning barcodes or importing from Goodreads, track your reading, and read ebooks and comics in the built-in reader. No account, and it works offline.</p>
+          <p class="tech">Desktop app for Linux, with a live demo in the browser</p>
+          <p class="links"><a href="https://mechplaysgames.github.io/Storytime/demo/">Try the demo</a><a href="https://github.com/mechplaysgames/Storytime">Code</a></p>
+        </div>
+      </article>
+
+      <article class="project">
+        <a class="shot" href="https://github.com/mechplaysgames/Gameshelf"><img src="img/gameshelf.jpg" width="800" height="500" loading="lazy" alt="Gameshelf's library showing game covers from Steam, Heroic and Lutris in one grid"></a>
+        <div>
+          <h3>Gameshelf</h3>
+          <p>One library for every game on a Linux PC. It finds games from Steam, Heroic, Lutris and your own folders, fills in covers and details, and launches any of them in one click.</p>
+          <p class="tech">Linux desktop app, installs with one command and updates itself</p>
+          <p class="links"><a href="https://github.com/mechplaysgames/Gameshelf">Code</a></p>
+        </div>
+      </article>
+
+      <article class="project">
+        <a class="shot" href="https://github.com/mechplaysgames/Def-Jam-Vendetta-Remix-Public"><img src="img/defjam.jpg" width="1200" height="675" loading="lazy" alt="Def Jam Vendetta running natively on Linux in widescreen"></a>
+        <div>
+          <h3>Def Jam Vendetta for Linux</h3>
+          <p>The 2003 PlayStation 2 game recompiled to run natively on Linux with no emulator, at 60 fps and up to 4K in widescreen, with a launcher and controller support. Players use their own disc.</p>
+          <p class="tech">PS2 recompilation, C++ and OpenGL</p>
+          <p class="links"><a href="https://github.com/mechplaysgames/Def-Jam-Vendetta-Remix-Public">Code</a></p>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="shot"><img src="img/jellyfin.jpg" width="1200" height="750" loading="lazy" alt="The dashboard of my own Jellyfin media server"></div>
+        <div>
+          <h3>Dylan's Media</h3>
+          <p>My own Jellyfin server, running on my Bazzite PC in Docker. It streams to my family's TVs and phones, in the house and away from it.</p>
+          <p class="tech">Jellyfin, Docker, DuckDNS</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>About me</h2>
+      </div>
+      <div>
+        <p>I'm Dylan, a self-taught Linux tinkerer from Locust Grove, Virginia. I started by building databases for the Germanna Community College museum, cataloging its collection and the history behind each piece.</p>
+        <p>These days I spend my spare time building Linux apps and running servers at home, and now I'm taking on freelance work. I'm patient, I write things down clearly, and I'll explain what I did so you're never stuck.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Have something you'd like set up?</h2>
+    <p>Send me a message with what you have and what you'd like it to do.</p>
+    <a class="btn" href="mailto:mechsplaysgames@gmail.com">Email me</a>
+    <ul class="elsewhere">
+      <li><a href="https://www.upwork.com/services/product/development-it-a-jellyfin-media-server-on-linux-with-docker-and-secure-remote-access-2129086480579021664">Upwork</a></li>
+      <li><a href="https://github.com/mechplaysgames">GitHub</a></li>
+      <li><a href="mailto:mechsplaysgames@gmail.com">mechsplaysgames@gmail.com</a></li>
+    </ul>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Dylan Spears</div></footer>
+
+</body>
+</html>
